@@ -3,7 +3,7 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
-import sqlite3, json
+import sqlite3, json, os
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "careerai.db"
 def connect():
@@ -81,6 +81,7 @@ class Handler(SimpleHTTPRequestHandler):
         return self.send_json({"detail":"API route not found"},404)
 if __name__=="__main__":
     init_db()
-    print("CareerAI running at http://localhost:8000")
-    print("Press Ctrl+C to stop.")
-    ThreadingHTTPServer(("127.0.0.1",8000),Handler).serve_forever()
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", "8000"))
+    print(f"CareerAI running on {host}:{port}")
+    ThreadingHTTPServer((host, port),Handler).serve_forever()
