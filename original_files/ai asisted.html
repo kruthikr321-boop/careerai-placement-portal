@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerAI - Placement Portal</title>
+
+    <link rel="stylesheet" href="ai assisted.css">
+    <script src="ai assisted.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            <div>
+                <h2>CareerAI</h2>
+                <span>Placement Portal</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-item active" onclick="showPage('dashboard', this)">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" onclick="showPage('profile', this)">
+                <span>◉</span>
+                My Profile
+            </button>
+
+            <button class="nav-item" onclick="showPage('resume', this)">
+                <span>▤</span>
+                Resume Analysis
+            </button>
+
+            <button class="nav-item" onclick="showPage('skills', this)">
+                <span>◆</span>
+                Skill Gap
+            </button>
+
+            <button class="nav-item" onclick="showPage('aptitude', this)">
+                <span>✓</span>
+                Aptitude Test
+            </button>
+
+            <button class="nav-item" onclick="showPage('interview', this)">
+                <span>◈</span>
+                Interview Prep
+            </button>
+
+            <button class="nav-item" onclick="showPage('career', this)">
+                <span>★</span>
+                Career AI
+            </button>
+
+            <button class="nav-item" onclick="showPage('companies', this)">
+                <span>▣</span>
+                Companies
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item">
+                ⚙ Settings
+            </button>
+
+            <button class="logout" onclick="logout()">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <p class="welcome-small">Welcome back 👋</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="header-right">
+
+                <button class="notification">
+                    🔔
+                    <span></span>
+                </button>
+
+                <div class="user">
+                    <div class="avatar">KR</div>
+
+                    <div>
+                        <strong>Kruthik</strong>
+                        <small>Computer Science</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active-page">
+
+            <div class="hero">
+
+                <div>
+                    <span class="badge">AI POWERED</span>
+
+                    <h2>Your career journey starts here.</h2>
+
+                    <p>
+                        Analyze your skills, improve your resume,
+                        prepare for interviews and discover companies
+                        that match your profile.
+                    </p>
+
+                    <button class="primary-btn" onclick="showPage('career')">
+                        Get AI Recommendations →
+                    </button>
+                </div>
+
+                <div class="hero-ai">
+                    <div class="ai-circle">
+                        ✦
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">◈</div>
+                    <div>
+                        <span>Resume Score</span>
+                        <strong>82%</strong>
+                    </div>
+                    <small class="up">↑ 8%</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">◆</div>
+                    <div>
+                        <span>Skills Matched</span>
+                        <strong>74%</strong>
+                    </div>
+                    <small class="up">↑ 12%</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">★</div>
+                    <div>
+                        <span>Companies</span>
+                        <strong>18</strong>
+                    </div>
+                    <small class="up">+5 new</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">✓</div>
+                    <div>
+                        <span>Test Score</span>
+                        <strong>86%</strong>
+                    </div>
+                    <small class="up">↑ 6%</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- CAREER RECOMMENDATION -->
+                <div class="card career-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>AI Career Recommendation</h3>
+                            <p>Based on your current profile</p>
+                        </div>
+
+                        <span class="ai-label">AI</span>
+                    </div>
+
+                    <div class="career-result">
+
+                        <div class="career-icon">
+                            💻
+                        </div>
+
+                        <div>
+                            <h3>Full Stack Developer</h3>
+
+                            <p>
+                                Your skills in React, JavaScript,
+                                Python and databases make you a strong
+                                match for this role.
+                            </p>
+
+                            <div class="match">
+                                <span>92% Match</span>
+
+                                <div class="progress">
+                                    <div style="width:92%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="secondary-btn" onclick="showPage('career')">
+                        View Career Analysis
+                    </button>
+
+                </div>
+
+
+                <!-- SKILL GAP -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Skill Gap Analysis</h3>
+                            <p>Skills to improve</p>
+                        </div>
+
+                        <span>•••</span>
+
+                    </div>
+
+                    <div class="skill">
+
+                        <div class="skill-title">
+                            <span>Data Structures</span>
+                            <b>75%</b>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:75%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="skill">
+
+                        <div class="skill-title">
+                            <span>System Design</span>
+                            <b>48%</b>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:48%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="skill">
+
+                        <div class="skill-title">
+                            <span>Cloud Computing</span>
+                            <b>36%</b>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:36%"></div>
+                        </div>
+
+                    </div>
+
+                    <button class="secondary-btn" onclick="showPage('skills')">
+                        Improve Skills
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPANIES -->
+            <div class="card companies-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Top Company Matches</h3>
+                        <p>Companies looking for your skill profile</p>
+                    </div>
+
+                    <button class="text-btn" onclick="showPage('companies')">
+                        View All →
+                    </button>
+
+                </div>
+
+                <div class="company-list">
+
+                    <div class="company">
+                        <div class="company-logo">T</div>
+                        <div>
+                            <strong>TechNova</strong>
+                            <small>Software Engineer</small>
+                        </div>
+                        <span class="company-match">95%</span>
+                    </div>
+
+                    <div class="company">
+                        <div class="company-logo">I</div>
+                        <div>
+                            <strong>InnovateX</strong>
+                            <small>Full Stack Developer</small>
+                        </div>
+                        <span class="company-match">91%</span>
+                    </div>
+
+                    <div class="company">
+                        <div class="company-logo">C</div>
+                        <div>
+                            <strong>CloudCore</strong>
+                            <small>Backend Developer</small>
+                        </div>
+                        <span class="company-match">87%</span>
+                    </div>
+
+                    <div class="company">
+                        <div class="company-logo">D</div>
+                        <div>
+                            <strong>DataSphere</strong>
+                            <small>Software Developer</small>
+                        </div>
+                        <span class="company-match">84%</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+        <section id="profile" class="page">
+
+            <div class="page-heading">
+                <h2>Student Profile</h2>
+                <p>Manage your academic and professional information.</p>
+            </div>
+
+            <div class="card">
+
+                <div class="profile-header">
+                    <div class="large-avatar">KR</div>
+
+                    <div>
+                        <h2>Kruthik</h2>
+                        <p>Computer Science Engineering</p>
+                    </div>
+
+                    <button class="primary-btn">
+                        Edit Profile
+                    </button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input value="Kruthik">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input value="student@example.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Branch</label>
+                        <input value="Computer Science Engineering">
+                    </div>
+
+                    <div class="input-group">
+                        <label>CGPA</label>
+                        <input value="8.6">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Graduation Year</label>
+                        <input value="2027">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Programming Skills</label>
+                        <input value="Python, JavaScript, React, SQL">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUME -->
+        <section id="resume" class="page">
+
+            <div class="page-heading">
+                <h2>AI Resume Analysis</h2>
+                <p>Upload your resume and let AI analyze it.</p>
+            </div>
+
+            <div class="upload-card">
+
+                <div class="upload-icon">↑</div>
+
+                <h2>Upload your resume</h2>
+
+                <p>
+                    PDF or DOCX files supported
+                </p>
+
+                <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+
+                <button class="primary-btn" onclick="analyzeResume()">
+                    Analyze Resume
+                </button>
+
+            </div>
+
+            <div id="resumeResult" class="card hidden">
+
+                <h3>AI Resume Score</h3>
+
+                <div class="resume-score">
+                    82
+                    <span>/100</span>
+                </div>
+
+                <div class="resume-grid">
+
+                    <div>
+                        <h4>✓ Strengths</h4>
+                        <p>Strong technical skills</p>
+                        <p>Good project experience</p>
+                        <p>Relevant certifications</p>
+                    </div>
+
+                    <div>
+                        <h4>⚠ Improvements</h4>
+                        <p>Add measurable achievements</p>
+                        <p>Improve project descriptions</p>
+                        <p>Add relevant keywords</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section id="skills" class="page">
+
+            <div class="page-heading">
+                <h2>Skill Gap Analysis</h2>
+                <p>Find out what you need to learn for your target career.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-large">
+                    <h3>Current Skills</h3>
+
+                    <div class="tag-list">
+                        <span>Python</span>
+                        <span>React</span>
+                        <span>JavaScript</span>
+                        <span>SQL</span>
+                        <span>Git</span>
+                    </div>
+                </div>
+
+                <div class="skill-large">
+                    <h3>Recommended Skills</h3>
+
+                    <div class="tag-list recommended">
+                        <span>System Design</span>
+                        <span>AWS</span>
+                        <span>Docker</span>
+                        <span>Node.js</span>
+                        <span>DSA</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APTITUDE -->
+        <section id="aptitude" class="page">
+
+            <div class="page-heading">
+                <h2>Aptitude Assessment</h2>
+                <p>Test your quantitative and logical reasoning skills.</p>
+            </div>
+
+            <div class="card quiz-card">
+
+                <span class="question-number">
+                    Question 1 of 10
+                </span>
+
+                <h2>
+                    If a train travels 120 km in 2 hours,
+                    what is its average speed?
+                </h2>
+
+                <div class="answers">
+
+                    <button onclick="answer(this)">40 km/h</button>
+                    <button onclick="answer(this)">50 km/h</button>
+                    <button onclick="answer(this)">60 km/h</button>
+                    <button onclick="answer(this)">80 km/h</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERVIEW -->
+        <section id="interview" class="page">
+
+            <div class="page-heading">
+                <h2>AI Interview Preparation</h2>
+                <p>Practice technical and HR interviews with AI.</p>
+            </div>
+
+            <div class="interview-options">
+
+                <div class="card interview-option">
+                    <div class="option-icon">💻</div>
+                    <h3>Technical Interview</h3>
+                    <p>
+                        Practice programming, DSA, databases
+                        and system design questions.
+                    </p>
+
+                    <button class="primary-btn">
+                        Start Practice
+                    </button>
+                </div>
+
+                <div class="card interview-option">
+                    <div class="option-icon">🗣</div>
+                    <h3>HR Interview</h3>
+                    <p>
+                        Practice common HR questions and
+                        improve your communication.
+                    </p>
+
+                    <button class="primary-btn">
+                        Start Practice
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER -->
+        <section id="career" class="page">
+
+            <div class="page-heading">
+                <h2>AI Career Recommendation</h2>
+                <p>Personalized career paths based on your profile.</p>
+            </div>
+
+            <div class="career-recommendations">
+
+                <div class="recommendation-card best">
+
+                    <span class="recommended-badge">
+                        BEST MATCH
+                    </span>
+
+                    <h2>Full Stack Developer</h2>
+
+                    <div class="big-match">92%</div>
+
+                    <p>
+                        Excellent match based on your programming
+                        skills, academic profile and projects.
+                    </p>
+
+                    <button class="primary-btn">
+                        View Roadmap
+                    </button>
+
+                </div>
+
+                <div class="recommendation-card">
+
+                    <h2>Backend Developer</h2>
+
+                    <div class="big-match">86%</div>
+
+                    <p>
+                        Strong potential based on your Python,
+                        SQL and backend development skills.
+                    </p>
+
+                    <button class="secondary-btn">
+                        View Roadmap
+                    </button>
+
+                </div>
+
+                <div class="recommendation-card">
+
+                    <h2>Data Analyst</h2>
+
+                    <div class="big-match">73%</div>
+
+                    <p>
+                        Suitable career path if you develop
+                        your statistics and data visualization skills.
+                    </p>
+
+                    <button class="secondary-btn">
+                        View Roadmap
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPANIES -->
+        <section id="companies" class="page">
+
+            <div class="page-heading">
+                <h2>Company Matching</h2>
+                <p>Find companies that match your profile.</p>
+            </div>
+
+            <div class="company-grid">
+
+                <div class="company-card">
+                    <div class="company-logo large">T</div>
+                    <h3>TechNova</h3>
+                    <p>Software Engineer</p>
+                    <strong>95% Match</strong>
+                    <button class="primary-btn">View Jobs</button>
+                </div>
+
+                <div class="company-card">
+                    <div class="company-logo large">I</div>
+                    <h3>InnovateX</h3>
+                    <p>Full Stack Developer</p>
+                    <strong>91% Match</strong>
+                    <button class="primary-btn">View Jobs</button>
+                </div>
+
+                <div class="company-card">
+                    <div class="company-logo large">C</div>
+                    <h3>CloudCore</h3>
+                    <p>Backend Developer</p>
+                    <strong>87% Match</strong>
+                    <button class="primary-btn">View Jobs</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

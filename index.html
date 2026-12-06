@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerAI | Student Placement Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">AI</span><span><b>CareerAI</b><small>Placement Portal</small></span></a>
+  <div class="student-mini"><div class="avatar">ST</div><div><b id="sideName">Student</b><small>Student account</small></div></div>
+  <nav id="nav">
+    <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-link" data-page="profile"><span>◉</span> My Profile</button>
+    <button class="nav-link" data-page="resume"><span>▤</span> Resume Analysis</button>
+    <button class="nav-link" data-page="skills"><span>◆</span> Skill Gap</button>
+    <button class="nav-link" data-page="aptitude"><span>✓</span> Aptitude Test</button>
+    <button class="nav-link" data-page="interview"><span>▣</span> Interview Prep</button>
+    <button class="nav-link" data-page="career"><span>✦</span> Career AI</button>
+    <button class="nav-link" data-page="companies"><span>▥</span> Companies</button>
+  </nav>
+  <div class="sidebar-foot"><button class="nav-link" id="settingsBtn">⚙ Settings</button><button class="nav-link logout" id="logoutBtn">↪ Log out</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><small class="muted">STUDENT WORKSPACE</small><h1 id="pageTitle">Dashboard</h1></div><div class="top-user"><span class="status-dot"></span><span id="topName">Student</span><div class="avatar small-avatar">ST</div></div></header>
+<section class="page active" id="dashboard">
+  <div class="hero"><div><span class="eyebrow">YOUR PLACEMENT COMPANION</span><h2>Build skills. Prepare confidently.<br>Get placement-ready.</h2><p>One place to track your profile, strengthen your skills and practise for your next opportunity.</p><button class="btn btn-light" data-go="career">Explore career matches →</button></div><div class="hero-art">✦</div></div>
+  <div class="stats">
+    <article class="stat"><span>Profile completion</span><b id="profileStat">0%</b><small>Complete your profile</small></article>
+    <article class="stat"><span>Resume status</span><b id="resumeStat">Not uploaded</b><small>Upload a recent resume</small></article>
+    <article class="stat"><span>Practice score</span><b id="testStat">—</b><small>Latest aptitude attempt</small></article>
+    <article class="stat"><span>Saved opportunities</span><b id="savedStat">0</b><small>Companies saved</small></article>
+  </div>
+  <div class="section-heading"><div><h2>Your next steps</h2><p>Small steps make a stronger placement profile.</p></div></div>
+  <div class="dashboard-grid">
+    <article class="panel"><div class="panel-head"><div><h3>Placement checklist</h3><p>Track your preparation</p></div><span class="tag">TO DO</span></div><div id="checklist" class="checklist"></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>Recommended career</h3><p>Based on your interests and skills</p></div><span class="tag purple">CAREER AI</span></div><div class="career-feature"><div class="career-icon">⌘</div><div><h3 id="dashCareer">Full Stack Developer</h3><p id="dashCareerDesc">A path combining frontend and backend development.</p><button class="text-button" data-go="career">View recommendations →</button></div></div></article>
+  </div>
+  <article class="panel"><div class="panel-head"><div><h3>Placement preparation guide</h3><p>Suggested weekly focus areas</p></div></div><div class="guide-grid"><div><b>01 · Resume</b><p>Use clear project descriptions and measurable results.</p></div><div><b>02 · Skills</b><p>Practise programming, databases and problem solving.</p></div><div><b>03 · Interviews</b><p>Explain your projects and practise concise answers.</p></div></div></article>
+</section>
+<section class="page" id="profile">
+  <div class="page-intro"><h2>Student profile</h2><p>Keep your academic and contact information up to date.</p></div>
+  <form id="profileForm" class="panel form-panel">
+    <div class="form-grid">
+      <label>Full name<input name="name" required placeholder="Enter your name"></label>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com"></label>
+      <label>Phone number<input name="phone" placeholder="+91"></label>
+      <label>Branch / Department<input name="branch" placeholder="Computer Science"></label>
+      <label>College name<input name="college" placeholder="Your college"></label>
+      <label>CGPA<input name="cgpa" type="number" min="0" max="10" step=".01" placeholder="8.5"></label>
+      <label>Graduation year<input name="year" type="number" min="2020" max="2040" placeholder="2027"></label>
+      <label>Target role<input name="targetRole" placeholder="Full Stack Developer"></label>
+      <label class="full">Skills (comma separated)<textarea name="skills" rows="3" placeholder="JavaScript, Python, SQL, React"></textarea></label>
+      <label class="full">Career interests<textarea name="interests" rows="2" placeholder="Web development, data analytics..."></textarea></label>
+    </div>
+    <div class="form-actions"><span class="muted">Your profile is saved in this project's local database.</span><button class="btn" type="submit">Save profile</button></div>
+  </form>
+</section>
+<section class="page" id="resume">
+  <div class="page-intro"><h2>Resume analysis</h2><p>Upload a PDF or Word resume to review a demo checklist and improvement suggestions.</p></div>
+  <div class="panel upload-panel"><div class="upload-symbol">↑</div><h3>Upload your resume</h3><p>Supported formats: PDF, DOC, DOCX · Maximum 5 MB</p><input id="resumeFile" type="file" accept=".pdf,.doc,.docx"><button class="btn" id="analyzeBtn">Review resume</button><small id="fileName" class="muted">No file selected</small></div>
+  <div id="resumeResult" class="panel hidden"><div class="panel-head"><div><h3>Resume review</h3><p id="resumeLabel">Demo checklist based on your uploaded file</p></div><span class="score-ring" id="resumeScore">—</span></div><div class="review-grid"><div><h4 class="good">✓ Recommended strengths to include</h4><ul><li>Relevant technical skills</li><li>Academic or personal projects</li><li>Internship and certification details</li></ul></div><div><h4 class="warn">△ Areas to check</h4><ul><li>Add measurable project outcomes</li><li>Use action verbs and clear headings</li><li>Check spelling, dates and contact details</li></ul></div></div><p class="notice">This is a local demo review, not an AI-powered parsing or hiring score. The file is not sent to an external service.</p></div>
+</section>
+<section class="page" id="skills">
+  <div class="page-intro"><h2>Skill gap analysis</h2><p>Compare your current skills with a selected career path.</p></div>
+  <div class="panel"><div class="toolbar"><label>Target role<select id="skillRole"><option>Full Stack Developer</option><option>Backend Developer</option><option>Data Analyst</option><option>Frontend Developer</option></select></label><button class="btn" id="skillAnalyze">Compare skills</button></div><div id="skillResults" class="skill-list"></div></div>
+</section>
+<section class="page" id="aptitude">
+  <div class="page-intro"><h2>Aptitude practice</h2><p>Answer the questions and check your result at the end.</p></div>
+  <div class="panel quiz-panel"><div class="quiz-top"><span class="tag purple" id="quizProgress">QUESTION 1 / 5</span><span class="muted">Practice mode</span></div><h2 id="questionText"></h2><div id="answerOptions" class="answer-options"></div><div class="quiz-actions"><button class="btn btn-outline" id="prevQuestion">Previous</button><button class="btn" id="nextQuestion">Next question</button></div><div id="quizResult" class="quiz-result hidden"></div></div>
+</section>
+<section class="page" id="interview">
+  <div class="page-intro"><h2>Interview preparation</h2><p>Practise common technical and HR questions. Draft your answer and compare it with the guidance.</p></div>
+  <div class="panel"><div class="toolbar"><label>Interview type<select id="interviewType"><option value="technical">Technical</option><option value="hr">HR</option></select></label><label>Question<select id="interviewQuestion"></select></label></div><div class="interview-card"><span class="tag purple">PRACTICE QUESTION</span><h2 id="interviewPrompt"></h2><textarea id="interviewAnswer" rows="5" placeholder="Write your answer here..."></textarea><div class="form-actions"><span class="muted">Your draft stays in this browser session.</span><button class="btn" id="showHint">Show answer tips</button></div><div id="interviewHint" class="hint hidden"></div></div></div>
+</section>
+<section class="page" id="career">
+  <div class="page-intro"><h2>Career recommendations</h2><p>Explore example career paths and the skills commonly used in each role.</p></div>
+  <div class="career-grid" id="careerCards"></div>
+</section>
+<section class="page" id="companies">
+  <div class="page-intro"><h2>Company explorer</h2><p>Browse sample employer profiles and save opportunities to your shortlist.</p></div>
+  <div class="toolbar"><input id="companySearch" placeholder="Search company or role..."><select id="companyFilter"><option value="all">All roles</option><option>Software Engineer</option><option>Frontend Developer</option><option>Backend Developer</option><option>Data Analyst</option></select></div>
+  <div class="company-grid" id="companyGrid"></div>
+</section>
+<section class="page" id="settings">
+  <div class="page-intro"><h2>Settings</h2><p>Manage local demo data and your session.</p></div>
+  <div class="panel"><h3>Data and privacy</h3><p class="muted">This educational demo stores profile, quiz results and saved companies in a local SQLite database on your computer.</p><button class="btn btn-danger" id="resetBtn">Reset demo data</button></div>
+</section>
+<footer>CareerAI · Student Placement Portal <span>Educational project demo</span></footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>

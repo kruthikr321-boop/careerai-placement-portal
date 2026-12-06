@@ -1,0 +1,16 @@
+# Local database and generated runtime files
+careerai.db
+careerai.db-journal
+careerai.db-shm
+careerai.db-wal
+__pycache__/
+*.py[cod]
+
+# Local environments and secrets
+.env
+.venv/
+venv/
+
+# Editor / OS files
+.DS_Store
+.vscode/
